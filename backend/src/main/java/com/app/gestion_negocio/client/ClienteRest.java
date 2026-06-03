@@ -16,15 +16,6 @@ public class ClienteRest {
         this.restTemplate = new RestTemplate();
     }
 
-    public static void main(String[] args) {
-        ClienteRest cliente = new ClienteRest();
-        cliente.llamarServicioProducto();
-    }
-
-    private void llamarServicioProducto() {
-
-    }
-
     public ProductoDto consultarProductoPorCodigo(String codigo) {
         try {
             ResponseEntity<ProductoDto> response = restTemplate.getForEntity(
@@ -72,10 +63,11 @@ public class ClienteRest {
         try {
             HttpEntity<ProductoDto> request = new HttpEntity<>(producto);
             ResponseEntity<ProductoDto> response = restTemplate.exchange(
-                    BASE_URL,
+                    BASE_URL + "/{codigo}",
                     HttpMethod.PUT,
                     request,
-                    ProductoDto.class
+                    ProductoDto.class,
+                    producto.getCodigo()
             );
             return response.getBody();
         } catch (Exception e) {

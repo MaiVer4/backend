@@ -4,7 +4,6 @@ import com.app.gestion_negocio.dto.ProductoDto;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import com.app.gestion_negocio.service.ProductoService;
 
@@ -22,7 +21,6 @@ public class ProductoController {
     }
 
     // Listado de productos
-    @Transactional
     @GetMapping("")
     public ResponseEntity<List<ProductoDto>> obtenerListaProductos() {
         List<ProductoDto> lista = productoService.obtenerListaProductos();
@@ -33,7 +31,6 @@ public class ProductoController {
     }
 
     // Obtener producto por Id
-    @Transactional
     @GetMapping("/{codigo}")
     public ResponseEntity<?> consultarProductoPorPath(@PathVariable("codigo") String codigo) {
         ProductoDto producto = productoService.obtenerProductoPorCodigo(codigo);
@@ -42,7 +39,6 @@ public class ProductoController {
 
 
     // Registrar producto
-    @Transactional
     @PostMapping("")
     public ResponseEntity<ProductoDto> registrarProducto(@RequestBody @Valid ProductoDto productoDto) {
         ProductoDto registrado = productoService.registrarProducto(productoDto);
@@ -51,7 +47,6 @@ public class ProductoController {
 
 
     // Actualizar producto
-    @Transactional
     @PutMapping("/{codigo}")
     public ResponseEntity<?> actualiazarProducto(@PathVariable("codigo") String codigo, @RequestBody @Valid ProductoDto productoDto) {
         productoDto.setCodigo(codigo);
@@ -60,7 +55,6 @@ public class ProductoController {
     }
 
     // Eliminar producto
-    @Transactional
     @DeleteMapping("/{codigo}")
     public ResponseEntity<String> eliminarProducto(@PathVariable("codigo") String codigo) {
         productoService.eliminarProducto(codigo);
